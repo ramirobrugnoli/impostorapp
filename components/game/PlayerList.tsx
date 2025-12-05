@@ -26,6 +26,8 @@ function ConfirmDelete({ onConfirm, onCancel, name }: { onConfirm: () => void, o
     )
 }
 
+import EliminationReveal from '@/components/game/EliminationReveal';
+
 interface PlayerListProps {
     players: Player[];
     onEliminate: (playerId: string) => void;
@@ -33,19 +35,42 @@ interface PlayerListProps {
 
 export default function PlayerList({ players, onEliminate }: PlayerListProps) {
     const [eliminatingPlayerId, setEliminatingPlayerId] = useState<string | null>(null);
+    const [revealPlayer, setRevealPlayer] = useState<Player | null>(null);
 
     const activePlayers = players.filter(p => !p.isEliminated);
     const eliminatedPlayers = players.filter(p => p.isEliminated);
 
+    const handleConfirmElimination = () => {
+        if (!eliminatingPlayerId) return;
+
+        const player = players.find(p => p.id === eliminatingPlayerId);
+        if (player) {
+            setRevealPlayer(player);
+            // We do NOT call onEliminate yet. We wait for animation to complete.
+        }
+        setEliminatingPlayerId(null);
+    };
+
+    const handleAnimationComplete = () => {
+        if (revealPlayer) {
+            onEliminate(revealPlayer.id);
+            setRevealPlayer(null);
+        }
+    };
+
     return (
         <div className="space-y-6 w-full max-w-md mx-auto">
+            {revealPlayer && (
+                <EliminationReveal
+                    player={revealPlayer}
+                    onComplete={handleAnimationComplete}
+                />
+            )}
+
             {eliminatingPlayerId && (
                 <ConfirmDelete
                     name={players.find(p => p.id === eliminatingPlayerId)?.name || ''}
-                    onConfirm={() => {
-                        onEliminate(eliminatingPlayerId);
-                        setEliminatingPlayerId(null);
-                    }}
+                    onConfirm={handleConfirmElimination}
                     onCancel={() => setEliminatingPlayerId(null)}
                 />
             )}

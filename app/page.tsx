@@ -11,16 +11,9 @@ export default function Home() {
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-zinc-200 to-zinc-600 text-center">
           EL IMPOSTOR
         </h1>
-        <p className="text-zinc-400 text-center max-w-md">
-          Descubre quién miente. Protege tu secreto. Sobrevive a la votación.
-        </p>
       </div>
 
       <GameConfig />
-
-      <footer className="mt-12 text-zinc-600 text-sm">
-        Juego de deducción social
-      </footer>
     </div>
   );
 }
