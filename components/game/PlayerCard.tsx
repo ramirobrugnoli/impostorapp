@@ -30,16 +30,16 @@ export default function PlayerCard({ player, onReveal }: PlayerCardProps) {
     };
 
     return (
-        <div className="perspective-1000 w-full aspect-[3/4] max-w-[200px] mx-auto cursor-pointer" onClick={handleFlip}>
+        <div className="[perspective:1000px] w-full aspect-[3/4] max-w-[200px] mx-auto cursor-pointer" onClick={handleFlip}>
             <div
                 className={cn(
-                    "relative w-full h-full transition-all duration-500 transform-style-3d shadow-xl rounded-xl",
-                    isFlipped ? "rotate-y-180" : ""
+                    "relative w-full h-full transition-all duration-500 [transform-style:preserve-3d] shadow-xl rounded-xl",
+                    isFlipped ? "[transform:rotateY(180deg)]" : ""
                 )}
             >
                 {/* Front of Card (Name) */}
                 {!showContent && (
-                    <div className="absolute w-full h-full backface-hidden bg-gradient-to-br from-zinc-800 to-zinc-950 border-2 border-zinc-700 rounded-xl flex flex-col items-center justify-center p-4">
+                    <div className="absolute w-full h-full [backface-visibility:hidden] bg-gradient-to-br from-zinc-800 to-zinc-950 border-2 border-zinc-700 rounded-xl flex flex-col items-center justify-center p-4">
                         <div className="text-4xl mb-4">🕵️</div>
                         <h3 className="text-xl font-bold text-zinc-100 text-center break-words">{player.name}</h3>
                         {player.hasSeenCard && (
@@ -53,7 +53,7 @@ export default function PlayerCard({ player, onReveal }: PlayerCardProps) {
 
                 {/* Back of Card (Role/Word) */}
                 <div className={cn(
-                    "absolute w-full h-full backface-hidden bg-gradient-to-br border-2 rounded-xl flex flex-col items-center justify-center p-4 rotate-y-180",
+                    "absolute w-full h-full [backface-visibility:hidden] bg-gradient-to-br border-2 rounded-xl flex flex-col items-center justify-center p-4 [transform:rotateY(180deg)]",
                     player.role === 'impostor' ? "from-red-900 to-red-950 border-red-800" : "from-emerald-900 to-emerald-950 border-emerald-800"
                 )}
                 >
